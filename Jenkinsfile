@@ -1,7 +1,7 @@
 pipeline {
   agent any
   environment {
-    IMAGE_NAME = "juan2344/php-simple-app"
+    IMAGE_NAME = "juanpa234/php-simple-app"
   }
   stages {
     stage('Checkout') {
