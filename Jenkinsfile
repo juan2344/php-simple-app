@@ -1,7 +1,6 @@
 pipeline {
   agent any
   environment {
-    DOCKERHUB_CREDENTIALS = credentials('dockerhub-cred')
     IMAGE_NAME = "juan2344/php-simple-app"
   }
   stages {
@@ -17,7 +16,9 @@ pipeline {
     }
     stage('Login to DockerHub') {
       steps {
-        sh 'echo $DOCKERHUB_CREDENTIALS_PSW | docker login -u $DOCKERHUB_CREDENTIALS_USR --password-stdin'
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-cred', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+          sh 'echo $DOCKER_PASS | docker login -u $DOCKER_USER --password-stdin'
+        }
       }
     }
     stage('Push to DockerHub') {
@@ -39,4 +40,3 @@ pipeline {
     }
   }
 }
-
